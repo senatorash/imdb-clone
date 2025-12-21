@@ -1,8 +1,12 @@
 import Image from "next/image";
-const MoviePage = async ({ params }: { params: { id: string } }) => {
-  const movieId = params.id;
+
+type PageProps = {
+  params: Promise<{ id: string }>;
+};
+const MoviePage = async ({ params }: PageProps) => {
+  const { id } = await params;
   const res = await fetch(
-    `https://api.themoviedb.org/3/movie/${movieId}?api_key=${process.env.API_KEY}`
+    `https://api.themoviedb.org/3/movie/${id}?api_key=${process.env.API_KEY}`
   );
   const data = await res.json();
   return (
